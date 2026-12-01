@@ -1,14 +1,11 @@
 import { db } from '../../db/db'
 import { generatePieceCode } from '../../lib/pieceCode'
-
-import type {
-  NewPiece,
-  NewWeighIn,
-  OptionKind,
-  Piece,
-} from './types'
+import type { NewPiece, NewWeighIn, OptionKind, Piece } from './types'
 
 const now = () => new Date().toISOString()
+
+// ---- Labels -----------------------------------------------------------
+
 export async function getAllCodes(): Promise<string[]> {
   return (await db.pieces.toArray()).map((piece) => piece.code)
 }
@@ -21,6 +18,8 @@ export async function isCodeTaken(
   const found = await db.pieces.where('code').equals(code).first()
   return found !== undefined && found.id !== exceptId
 }
+
+// ---- Pieces -----------------------------------------------------------
 
 export async function createPiece(data: NewPiece): Promise<string> {
   const id = crypto.randomUUID()
@@ -35,8 +34,6 @@ export async function createPiece(data: NewPiece): Promise<string> {
   return id
 }
 
-
-
 // Partial<> means we can send only the fields that changed.
 export async function updatePiece(
   id: string,
@@ -45,26 +42,8 @@ export async function updatePiece(
   await db.pieces.update(id, { ...changes, updatedAt: now() })
 }
 
-// A transaction makes both deletions succeed or fail together,
-// so we never leave orphan weigh-ins pointing to a deleted piece.
-export async function deletePiece(id: string): Promise<void> {
-  await db.transaction('rw', db.pieces, db.weighIns, async () => {
-    await db.weighIns.where('pieceId').equals(id).delete()
-    await db.pieces.delete(id)
-  })
-}
-
-export async function addWeighIn(data: NewWeighIn): Promise<void> {
-  await db.weighIns.add({ ...data, id: crypto.randomUUID() })
-}
-
-export async function addOption(
-  kind: OptionKind,
-  label: string,
-): Promise<void> {
-  await db.options.add({ id: crypto.randomUUID(), kind, label: label.trim() })
-}
-
+// Moves a piece from curing to drying and stores the drying details.
+// NonNullable<...> removes "undefined" from the optional drying type.
 export async function startDrying(
   id: string,
   drying: NonNullable<Piece['drying']>,
@@ -76,6 +55,59 @@ export async function markReady(id: string): Promise<void> {
   await updatePiece(id, { status: 'ready' })
 }
 
+// One transaction: the piece, its weigh-ins and their tombstones are
+// all saved or none of them are, so we never leave orphans or lose a
+// deletion that the server still has to hear about.
+export async function deletePiece(id: string): Promise<void> {
+  await db.transaction(
+    'rw',
+    db.pieces,
+    db.weighIns,
+    db.tombstones,
+    async () => {
+      const weighInIds = await db.weighIns
+        .where('pieceId')
+        .equals(id)
+        .primaryKeys()
+      const deletedAt = now()
+
+      await db.tombstones.bulkPut([
+        { id, table: 'pieces' as const, deletedAt },
+        ...weighInIds.map((weighInId) => ({
+          id: weighInId,
+          table: 'weighIns' as const,
+          deletedAt,
+        })),
+      ])
+      await db.weighIns.bulkDelete(weighInIds)
+      await db.pieces.delete(id)
+    },
+  )
+}
+
+// ---- Weigh-ins --------------------------------------------------------
+
+export async function addWeighIn(data: NewWeighIn): Promise<void> {
+  await db.weighIns.add({ ...data, id: crypto.randomUUID(), updatedAt: now() })
+}
+
 export async function deleteWeighIn(id: string): Promise<void> {
-  await db.weighIns.delete(id)
+  await db.transaction('rw', db.weighIns, db.tombstones, async () => {
+    await db.tombstones.put({ id, table: 'weighIns', deletedAt: now() })
+    await db.weighIns.delete(id)
+  })
+}
+
+// ---- Editable lists ---------------------------------------------------
+
+export async function addOption(
+  kind: OptionKind,
+  label: string,
+): Promise<void> {
+  await db.options.add({
+    id: crypto.randomUUID(),
+    kind,
+    label: label.trim(),
+    updatedAt: now(),
+  })
 }
