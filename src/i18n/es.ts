@@ -55,8 +55,10 @@ export const es = {
   curingMethods: {
     'dry-salt': 'Solo sal',
     'salt-sugar': 'Sal y azúcar',
-    'salt-nitrite': 'Sal y salitre',
+    equilibrium: 'Equilibrio',
     brine: 'Salmuera',
+    equilibriumHint:
+      'La sal se calcula como un % del peso de la pieza (habitualmente 2 a 3 %), en bolsa y en la heladera.',
     other: 'Otro',
   } satisfies Record<CuringMethod, string>,
 

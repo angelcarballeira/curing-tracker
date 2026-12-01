@@ -21,7 +21,7 @@ async function seedDemo() {
     status: 'drying',
     curing: {
       startDate: subDays(new Date(), 20).toISOString(),
-      method: 'salt-nitrite',
+      method: 'equilibrium', // was 'salt-nitrite'
       estimatedHours: 240,
     },
     drying: {

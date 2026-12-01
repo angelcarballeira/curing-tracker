@@ -6,7 +6,7 @@ export type PieceStatus = 'curing' | 'drying' | 'ready'
 export type CuringMethod =
   | 'dry-salt'
   | 'salt-sugar'
-  | 'salt-nitrite'
+  | 'equilibrium'
   | 'brine'
   | 'other'
 

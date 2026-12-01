@@ -51,3 +51,22 @@ db.version(2)
       await tx.table('pieces').update(piece.id, { code })
     }
   })
+
+// Version 3: the "salt-nitrite" method was removed from the app.
+// Pieces that used it become "other", and we keep the information
+// in their detail text, so nothing is lost.
+db.version(3)
+  .stores({}) // same tables and indexes as version 2
+  .upgrade(async (tx) => {
+    await tx
+      .table('pieces')
+      .toCollection()
+      .modify((piece) => {
+        if (piece.curing?.method !== 'salt-nitrite') return
+        piece.curing.method = 'other'
+        const note = 'Método original: sal y salitre.'
+        piece.curing.detail = piece.curing.detail
+          ? `${note}\n${piece.curing.detail}`
+          : note
+      })
+  })

@@ -16,7 +16,9 @@ const SIMPLE_HOURS_PER_KG = 24
 const DAYS_PER_CM: Record<CuringMethod, { min: number; max: number }> = {
   'dry-salt': { min: 2.8, max: 4 },
   'salt-sugar': { min: 2.8, max: 4 },
-  'salt-nitrite': { min: 2.8, max: 4 },
+  // Equilibrium is not linear: it starts fast and slows down as the salt
+  // evens out, so we use a wider range than dry curing.
+  equilibrium: { min: 2.8, max: 5 },
   brine: { min: 1, max: 1.7 },
   // Unknown method: we use the dry-salt values, the more conservative choice.
   other: { min: 2.8, max: 4 },

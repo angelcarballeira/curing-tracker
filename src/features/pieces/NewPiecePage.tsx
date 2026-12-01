@@ -13,10 +13,11 @@ import type { CuringMethod } from './types'
 // Special value of the <select> that means "I want to type a new type".
 const NEW_TYPE = '__new__'
 
+// The order of this array is the order of the dropdown.
 const METHODS: CuringMethod[] = [
   'dry-salt',
   'salt-sugar',
-  'salt-nitrite',
+  'equilibrium',
   'brine',
   'other',
 ]
@@ -193,7 +194,12 @@ export default function NewPiecePage() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={es.newPiece.method} htmlFor="method">
+        <Field
+          label={es.newPiece.method}
+          htmlFor="method"
+          // The hint only appears when equilibrium is selected.
+          hint={method === 'equilibrium' ? es.newPiece.equilibriumHint : undefined}
+        >
           <select
             id="method"
             value={method}
