@@ -1,4 +1,4 @@
-
+import type { UsernameProblem } from '../lib/username'
 import type { CuringMethod } from '../features/pieces/types'
 
 export const es = {
@@ -113,6 +113,44 @@ export const es = {
     edit: 'Editar etiqueta',
     save: 'Guardar',
     cancel: 'Cancelar',
+  },
+  auth: {
+    welcome: 'Bienvenido,',
+    logout: 'Salir',
+    loginTitle: 'Iniciar sesión',
+    registerTitle: 'Crear cuenta',
+    email: 'Correo electrónico',
+    password: 'Contraseña',
+    passwordHint: 'Mínimo 8 caracteres.',
+    repeatPassword: 'Repetir contraseña',
+    passwordsDiffer: 'Las contraseñas no coinciden.',
+    submitLogin: 'Entrar',
+    submitRegister: 'Crear cuenta',
+    busy: 'Un momento...',
+    toRegister: '¿No tenés cuenta? Creá una',
+    toLogin: '¿Ya tenés cuenta? Iniciá sesión',
+    checkEmail:
+      'Te enviamos un correo para confirmar tu cuenta. Abrí el enlace y después iniciá sesión.',
+    usernameTitle: 'Elegí tu nombre de usuario',
+    usernameHint: 'De 3 a 20 caracteres: letras, números y guion bajo (_).',
+    usernameLabel: 'Nombre de usuario',
+    usernameSubmit: 'Continuar',
+    usernameTaken: 'Ese nombre de usuario ya está en uso.',
+    usernameErrors: {
+      'too-short': 'El nombre debe tener al menos 3 caracteres.',
+      'too-long': 'El nombre puede tener hasta 20 caracteres.',
+      'invalid-chars': 'Solo letras, números y guion bajo (sin espacios ni tildes).',
+    } satisfies Record<UsernameProblem, string>,
+    errors: {
+      generic: 'Algo salió mal. Intentá de nuevo.',
+      offline: 'No hay conexión a internet. Esta acción la necesita.',
+      invalidCredentials: 'Correo o contraseña incorrectos.',
+      emailNotConfirmed: 'Todavía no confirmaste tu correo. Revisá tu bandeja de entrada.',
+      weakPassword: 'La contraseña es demasiado débil.',
+      userExists: 'Ya existe una cuenta con ese correo.',
+      invalidEmail: 'El correo no es válido.',
+      rateLimit: 'Demasiados intentos. Esperá un rato y probá de nuevo.',
+    },
   },
 }
 
