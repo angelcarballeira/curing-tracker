@@ -40,12 +40,14 @@ export const es = {
     thickness: 'Grosor (cm)',
     thicknessHint: 'Opcional, pero mejora mucho la estimación del curado.',
     method: 'Método de curado',
+    equilibriumHint:
+      'La sal se calcula como un % del peso de la pieza (habitualmente 2 a 3 %), en bolsa y en la heladera.',
     startDate: 'Inicio del curado',
     estimatedHours: 'Horas de curado',
     estimateRange: (min: number, max: number, days: string) =>
       `Rango estimado: ${min} a ${max} h (${days} días)`,
     estimateFromWeight:
-      'Estimación aproximada solo con el peso (24 h por kg). Agrega el grosor para un cálculo mejor.',
+      'Estimación aproximada solo con el peso (24 h por kg). Agregá el grosor para un cálculo mejor.',
     restoreSuggestion: 'Usar valor sugerido',
     detail: 'Detalles del curado',
     detailHint: 'Por ejemplo: cantidad de sal, azúcar, salitre, especias.',
@@ -57,8 +59,6 @@ export const es = {
     'salt-sugar': 'Sal y azúcar',
     equilibrium: 'Equilibrio',
     brine: 'Salmuera',
-    equilibriumHint:
-      'La sal se calcula como un % del peso de la pieza (habitualmente 2 a 3 %), en bolsa y en la heladera.',
     other: 'Otro',
   } satisfies Record<CuringMethod, string>,
 
