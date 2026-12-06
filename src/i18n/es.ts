@@ -154,5 +154,16 @@ export const es = {
       rateLimit: 'Demasiados intentos. Esperá un rato y probá de nuevo.',
     },
   },
+  sync: {
+    synced: 'Sincronizado',
+    syncing: 'Sincronizando...',
+    offline: 'Sin conexión',
+    error: 'No se pudo sincronizar',
+    retry: 'Reintentar',
+    pending: (count: number) =>
+      count === 1 ? '1 cambio pendiente' : `${count} cambios pendientes`,
+    confirmLogout: (count: number) =>
+      `Hay ${count} cambios que todavía no se subieron y se perderían al salir. ¿Salir de todos modos?`,
+  },
 }
 

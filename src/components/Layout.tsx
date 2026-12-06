@@ -3,10 +3,13 @@ import { es } from '../i18n/es'
 import { useTheme } from '../features/settings/useTheme'
 import { useAuth } from '../features/auth/useAuth'
 import WelcomeBanner from '../features/auth/WelcomeBanner'
+import SyncStatus from '../features/sync/SyncStatus'
+import { useSync } from '../features/sync/useSync'
 
 export default function Layout() {
   const { theme, toggleTheme } = useTheme()
-  const { profile, signOut } = useAuth()
+  const { profile } = useAuth()
+  const { signOutSafely } = useSync()
 
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900 dark:bg-stone-900 dark:text-stone-100">
@@ -27,7 +30,7 @@ export default function Layout() {
               {/* Only shown when someone is fully logged in. */}
               {profile && (
                 <button
-                  onClick={signOut}
+                  onClick={() => void signOutSafely()}
                   className="rounded-lg px-3 py-2 text-sm hover:bg-stone-200 dark:hover:bg-stone-800"
                 >
                   {es.auth.logout}
@@ -36,8 +39,9 @@ export default function Layout() {
             </div>
           </div>
           {profile && (
-            <div className="mt-1">
+            <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
               <WelcomeBanner username={profile.username} />
+              <SyncStatus />
             </div>
           )}
         </div>

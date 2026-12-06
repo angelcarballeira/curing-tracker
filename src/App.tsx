@@ -4,30 +4,33 @@ import AuthProvider from './features/auth/AuthProvider'
 import LoginPage from './features/auth/LoginPage'
 import RequireAuth from './features/auth/RequireAuth'
 import UsernamePage from './features/auth/UsernamePage'
-import DashboardPage from './features/pieces/DashBoardPage'
+import DashboardPage from './features/pieces/DashboardPage'
 import NewPiecePage from './features/pieces/NewPiecePage'
 import PieceDetailPage from './features/pieces/PieceDetailPage'
+import SyncProvider from './features/sync/SyncProvider'
 
 export default function App() {
   return (
-    // AuthProvider is outside the routes, so every page can call useAuth().
+    // SyncProvider needs to know who is logged in, so it goes inside AuthProvider.
     <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<Layout />}>
-            {/* Public screens */}
-            <Route path="login" element={<LoginPage />} />
-            <Route path="username" element={<UsernamePage />} />
+      <SyncProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route element={<Layout />}>
+              {/* Public screens */}
+              <Route path="login" element={<LoginPage />} />
+              <Route path="username" element={<UsernamePage />} />
 
-            {/* Private screens: RequireAuth only lets logged-in users through. */}
-            <Route element={<RequireAuth />}>
-              <Route index element={<DashboardPage />} />
-              <Route path="new" element={<NewPiecePage />} />
-              <Route path="pieces/:id" element={<PieceDetailPage />} />
+              {/* Private screens */}
+              <Route element={<RequireAuth />}>
+                <Route index element={<DashboardPage />} />
+                <Route path="new" element={<NewPiecePage />} />
+                <Route path="pieces/:id" element={<PieceDetailPage />} />
+              </Route>
             </Route>
-          </Route>
-        </Routes>
-      </BrowserRouter>
+          </Routes>
+        </BrowserRouter>
+      </SyncProvider>
     </AuthProvider>
   )
 }

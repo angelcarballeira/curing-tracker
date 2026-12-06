@@ -95,17 +95,5 @@ db.version(4)
       })
   })
 
-// The "populate" event runs only once, when the database is first created.
-// We use it to insert the default lists, so the app is usable immediately.
-// (In Step 10B we will move this to run after the first sync, to avoid
-// duplicated defaults on a second device.)
-db.on('populate', (tx) => {
-  const updatedAt = new Date().toISOString()
-  const defaults: Option[] = [
-    { id: crypto.randomUUID(), kind: 'pieceType', label: 'Bondiola', updatedAt },
-    { id: crypto.randomUUID(), kind: 'pieceType', label: 'Lomito', updatedAt },
-    { id: crypto.randomUUID(), kind: 'dryingType', label: 'Tradicional', updatedAt },
-    { id: crypto.randomUUID(), kind: 'dryingType', label: 'Heladera', updatedAt },
-  ]
-  tx.table('options').bulkAdd(defaults)
-})
+
+
