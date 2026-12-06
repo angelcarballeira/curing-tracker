@@ -11,10 +11,15 @@ export interface AuthState {
   // Using three states avoids flashing the login screen while we load.
   session: Session | null | undefined
   profile: Profile | null | undefined
+  // true while the user came from a "reset password" email link and has
+  // not chosen a new password yet.
+  isRecovering: boolean
   signUp: (email: string, password: string) => Promise<{ needsEmailConfirmation: boolean }>
   signIn: (email: string, password: string) => Promise<void>
   signOut: () => Promise<void>
   saveUsername: (username: string) => Promise<void>
+  sendPasswordReset: (email: string) => Promise<void>
+  updatePassword: (password: string) => Promise<void>
 }
 
 export const AuthContext = createContext<AuthState | null>(null)

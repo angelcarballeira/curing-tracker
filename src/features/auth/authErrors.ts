@@ -9,6 +9,7 @@ const MESSAGES_BY_CODE: Record<string, string> = {
   email_address_invalid: es.auth.errors.invalidEmail,
   over_request_rate_limit: es.auth.errors.rateLimit,
   over_email_send_rate_limit: es.auth.errors.rateLimit,
+  same_password: es.auth.errors.samePassword,
 }
 
 function getCode(error: unknown): string {

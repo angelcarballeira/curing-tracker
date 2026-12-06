@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react'
-import { Navigate } from 'react-router-dom'
 import Field, { inputClass } from '../../components/Field'
 import { es } from '../../i18n/es'
 import { authErrorMessage } from './authErrors'
 import { useAuth } from './useAuth'
+import { Link, Navigate } from 'react-router-dom'
 
 type Mode = 'login' | 'register'
 
@@ -110,6 +110,15 @@ export default function LoginPage() {
             className={inputClass}
           />
         </Field>
+      )}
+
+      {isLogin && (
+        <Link
+          to="/reset-password"
+          className="block text-sm text-emerald-600 underline dark:text-emerald-400"
+        >
+          {es.auth.forgotPassword}
+        </Link>
       )}
 
       {error && (

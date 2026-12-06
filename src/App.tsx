@@ -8,6 +8,7 @@ import DashboardPage from './features/pieces/DashboardPage'
 import NewPiecePage from './features/pieces/NewPiecePage'
 import PieceDetailPage from './features/pieces/PieceDetailPage'
 import SyncProvider from './features/sync/SyncProvider'
+import ResetPasswordPage from './features/auth/ResetPasswordPage'
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
                 <Route index element={<DashboardPage />} />
                 <Route path="new" element={<NewPiecePage />} />
                 <Route path="pieces/:id" element={<PieceDetailPage />} />
+                <Route path="reset-password" element={<ResetPasswordPage />} />
               </Route>
             </Route>
           </Routes>

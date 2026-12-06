@@ -143,6 +143,20 @@ export const es = {
       'too-long': 'El nombre puede tener hasta 20 caracteres.',
       'invalid-chars': 'Solo letras, números y guion bajo (sin espacios ni tildes).',
     } satisfies Record<UsernameProblem, string>,
+
+    // Password recovery (new)
+    forgotPassword: '¿Olvidaste tu contraseña?',
+    resetTitle: 'Recuperar contraseña',
+    resetIntro:
+      'Escribí tu correo y te enviamos un enlace para elegir una contraseña nueva.',
+    resetSend: 'Enviar enlace',
+    resetSent:
+      'Si ese correo tiene una cuenta, te enviamos un enlace. Revisá también la carpeta de spam.',
+    resetLinkInvalid: 'El enlace venció o ya se usó. Pedí uno nuevo.',
+    backToLogin: 'Volver a iniciar sesión',
+    newPasswordTitle: 'Elegí una contraseña nueva',
+    newPasswordSubmit: 'Guardar contraseña',
+
     errors: {
       generic: 'Algo salió mal. Intentá de nuevo.',
       offline: 'No hay conexión a internet. Esta acción la necesita.',
@@ -152,6 +166,7 @@ export const es = {
       userExists: 'Ya existe una cuenta con ese correo.',
       invalidEmail: 'El correo no es válido.',
       rateLimit: 'Demasiados intentos. Esperá un rato y probá de nuevo.',
+      samePassword: 'La contraseña nueva debe ser distinta de la anterior.', // new
     },
   },
   sync: {

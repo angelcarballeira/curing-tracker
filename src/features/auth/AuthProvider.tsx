@@ -30,10 +30,17 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
   // the profile is automatically treated as "not loaded", with no reset code.
   const [loaded, setLoaded] = useState<{ userId: string; profile: Profile | null } | null>(null)
 
-  // 1. Listen to login, logout and token refresh. It fires once at startup
-  //    with the saved session, so we don't need a separate "getSession" call.
+  // The link in the recovery email opens the app with "type=recovery" in the
+  // URL. We read it here as a backup, in case the Supabase event below
+  // fires before our subscription exists.
+  const [isRecovering, setIsRecovering] = useState(() =>
+    window.location.hash.includes('type=recovery'),
+  )
+
+  // 1. Listen to login, logout, token refresh and password recovery.
   useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((_event, newSession) => {
+    const { data } = supabase.auth.onAuthStateChange((event, newSession) => {
+      if (event === 'PASSWORD_RECOVERY') setIsRecovering(true)
       setSession(newSession)
     })
     return () => data.subscription.unsubscribe()
@@ -71,6 +78,7 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
   const value: AuthState = {
     session,
     profile,
+    isRecovering,
 
     async signUp(email, password) {
       const { data, error } = await supabase.auth.signUp({ email, password })
@@ -85,6 +93,7 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     },
 
     async signOut() {
+      setIsRecovering(false)
       await supabase.auth.signOut()
     },
 
@@ -98,6 +107,22 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
       if (error) throw error
       cacheProfile(data as Profile)
       setLoaded({ userId, profile: data as Profile })
+    },
+
+    // Supabase answers "ok" even when the email has no account, so nobody
+    // can use this form to find out who is registered.
+    async sendPasswordReset(email) {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        // This address must be in Supabase > Authentication > Redirect URLs.
+        redirectTo: `${window.location.origin}/reset-password`,
+      })
+      if (error) throw error
+    },
+
+    async updatePassword(password) {
+      const { error } = await supabase.auth.updateUser({ password })
+      if (error) throw error
+      setIsRecovering(false)
     },
   }
 
