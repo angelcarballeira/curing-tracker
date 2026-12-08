@@ -3,12 +3,12 @@ import Layout from './components/Layout'
 import AuthProvider from './features/auth/AuthProvider'
 import LoginPage from './features/auth/LoginPage'
 import RequireAuth from './features/auth/RequireAuth'
+import ResetPasswordPage from './features/auth/ResetPasswordPage'
 import UsernamePage from './features/auth/UsernamePage'
 import DashboardPage from './features/pieces/DashboardPage'
 import NewPiecePage from './features/pieces/NewPiecePage'
 import PieceDetailPage from './features/pieces/PieceDetailPage'
 import SyncProvider from './features/sync/SyncProvider'
-import ResetPasswordPage from './features/auth/ResetPasswordPage'
 
 export default function App() {
   return (
@@ -18,16 +18,17 @@ export default function App() {
         <BrowserRouter>
           <Routes>
             <Route element={<Layout />}>
-              {/* Public screens */}
+              {/* Public screens: anyone can open them, so they must stay
+                  OUTSIDE of RequireAuth. */}
               <Route path="login" element={<LoginPage />} />
               <Route path="username" element={<UsernamePage />} />
+              <Route path="reset-password" element={<ResetPasswordPage />} />
 
-              {/* Private screens */}
+              {/* Private screens: RequireAuth only lets logged-in users through. */}
               <Route element={<RequireAuth />}>
                 <Route index element={<DashboardPage />} />
                 <Route path="new" element={<NewPiecePage />} />
                 <Route path="pieces/:id" element={<PieceDetailPage />} />
-                <Route path="reset-password" element={<ResetPasswordPage />} />
               </Route>
             </Route>
           </Routes>
