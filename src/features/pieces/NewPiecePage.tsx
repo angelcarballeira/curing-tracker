@@ -9,6 +9,7 @@ import { generatePieceCode } from '../../lib/pieceCode'
 import { useOptions } from '../settings/useOptions'
 import { addOption, createPiece, getAllCodes, isCodeTaken } from './repository'
 import type { CuringMethod } from './types'
+import SaltCalculator from './SaltCalculator'
 
 // Special value of the <select> that means "I want to type a new type".
 const NEW_TYPE = '__new__'
@@ -224,6 +225,13 @@ export default function NewPiecePage() {
           />
         </Field>
       </div>
+
+      <SaltCalculator
+        weightG={weightG}
+        onAddToDetail={(text) =>
+          setDetail((previous) => (previous ? `${previous}\n${text}` : text))
+        }
+      />
 
       <Field
         label={es.newPiece.estimatedHours}

@@ -54,6 +54,24 @@ export const es = {
     save: 'Guardar pieza',
     saving: 'Guardando...',
   },
+  salt: {
+    title: 'Calculadora de sal',
+    intro: 'Los porcentajes se calculan sobre el peso de la pieza.',
+    needWeight: 'Ingresá el peso de la pieza para calcular las cantidades.',
+    saltPct: 'Sal (%)',
+    cureSaltPct: 'Sal curante (%)',
+    sugarPct: 'Azúcar (%)',
+    cureSaltHint:
+      'Depende del producto. Usá la proporción que indica su etiqueta.',
+    unusualSalt: 'Está fuera del rango habitual (2 a 3 %). Revisalo.',
+    saltLabel: 'Sal',
+    cureSaltLabel: 'Sal curante',
+    sugarLabel: 'Azúcar',
+    scaleTip:
+      'Para cantidades chicas conviene una balanza que mida décimas de gramo.',
+    addToDetail: 'Agregar a los detalles',
+    detailPrefix: 'Cura calculada',
+  },
   curingMethods: {
     'dry-salt': 'Solo sal',
     'salt-sugar': 'Sal y azúcar',
